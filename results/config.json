@@ -1,0 +1,25 @@
+{
+  "seed": 2026,
+  "max_features": 50000,
+  "min_df": 2,
+  "nb_alpha": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "lr_C": [
+    0.1,
+    1.0
+  ],
+  "nbsvm": {
+    "alpha": 1.0,
+    "C": 1.0,
+    "beta": 0.25
+  },
+  "language": "langid top prediction en, unrestricted languages",
+  "split": "StratifiedGroupKFold 10; test=0 validation=1 train=2..9",
+  "primary_metric": "macro_f1",
+  "refit_train_validation": false,
+  "threshold": "default (0 margin or 0.5 probability)",
+  "training_subsample": null
+}

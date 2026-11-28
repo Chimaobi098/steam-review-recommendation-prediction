@@ -1,0 +1,12 @@
+{
+  "full_rerun_exact_match": true,
+  "all_five_reloaded_models_match_all_test_predictions": true,
+  "unit_tests_passed": 3,
+  "final_pipeline_seconds": 48.29464493500018,
+  "previous_identical_predictions_seconds": [
+    46.083602350999854,
+    46.63811242299971
+  ],
+  "serialization_fix": "Explicitly closed uncompressed files; automatic reload/prediction check for each model. Earlier compressed NB-SVM file failed verification and is not delivered.",
+  "test_tuning_after_evaluation": false
+}

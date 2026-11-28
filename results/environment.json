@@ -1,0 +1,17 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "logical_cpus": 9,
+  "numeric_threads": 1,
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "pandas": "2.2.3",
+    "langid": "1.1.6",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "input_sha256": "af275525bc82780e24b77d411d9bbc25ff612f5305322520a5402d3e0696c30c",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor"
+}

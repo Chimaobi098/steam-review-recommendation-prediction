@@ -1,0 +1,18 @@
+# Local Python environments and caches
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# macOS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Local and teammate run outputs, including results_distilbert_local/
+/results_*/
+
+# Temporary DistilBERT training folders
+/.results_distilbert*-*/

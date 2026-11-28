@@ -1,0 +1,22 @@
+{
+  "lr_unigram": {
+    "vocabulary": 19996,
+    "train_nonzero": 1149942,
+    "sparse_train_bytes": 13944456
+  },
+  "nb_unigram": {
+    "vocabulary": 19996,
+    "train_nonzero": 1149942,
+    "sparse_train_bytes": 13944456
+  },
+  "nb_unigram_bigram": {
+    "vocabulary": 50000,
+    "train_nonzero": 2132322,
+    "sparse_train_bytes": 25733016
+  },
+  "nbsvm": {
+    "vocabulary": 50000,
+    "train_nonzero": 2132322,
+    "sparse_train_bytes": 25733016
+  }
+}

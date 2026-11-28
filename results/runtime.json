@@ -1,0 +1,13 @@
+{
+  "preparation_seconds": 29.528660343999945,
+  "lr_unigram_selection_seconds": 1.2585273110003072,
+  "nb_unigram_selection_seconds": 0.9565859250001267,
+  "nb_unigram_bigram_selection_seconds": 3.925903210999877,
+  "nbsvm_selection_seconds": 8.104868091000299,
+  "total_selection_seconds": 14.254666892999921,
+  "evaluation_serialization_seconds": 3.5629535610000858,
+  "total_seconds": 48.29464493500018,
+  "peak_rss_MiB_linux": 460.85546875,
+  "under_one_hour_on_this_machine": true,
+  "unb_runtime_verified": false
+}
