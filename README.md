@@ -4,9 +4,22 @@ Given the text of a Steam review, the task is to predict whether its author mark
 
 The repository compares six classifiers on the same reviews. Naive Bayes is the main traditional approach, and DistilBERT is the neural extension. The original five classifiers’ outputs are included in `results/`. Each teammate can train a fresh DistilBERT model without downloading anyone else’s fine-tuned weights.
 
-## 1. Start in the project directory
+## 1. Open the project on the UNB NLP VM
 
-After cloning, open a terminal in the folder containing these files. If the repository has an outer folder, enter `steam_nlp` first.
+On the lab desktop, open **Applications → FCS VMs → NLP VM**.
+
+<!-- if you already have the unzipped folder skip to step 2 -->
+
+Open firefox browser and Go to
+https://github.com/Chimaobi098/steam-review-recommendation-prediction
+
+Inside the VM, download the repository using **Code → Download ZIP** on GitHub and extract it in **Downloads**. If you already extracted it, reuse that folder. Open a terminal inside the VM and enter the project directory.
+
+```bash
+cd ~/Downloads/steam-review-recommendation-prediction-main
+```
+
+If you extracted it elsewhere, open a terminal in the folder containing `run_distilbert.py`.
 
 | File or folder                 | Purpose                                                                        |
 | ------------------------------ | ------------------------------------------------------------------------------ |
@@ -18,25 +31,9 @@ After cloning, open a terminal in the folder containing these files. If the repo
 
 Keep `results/` in place. The DistilBERT runner uses its split manifest to recover the same **36,287 training, 4,537 validation, and 4,535 test reviews**.
 
-## 2. Set up Python
+## 2. Activate the course environment
 
-**On your own Mac or Linux machine**, use Python **3.12**. From the project directory, run:
-
-```bash
-python3.12 -m venv .venv-distilbert
-source .venv-distilbert/bin/activate
-python -m pip install -r requirements-distilbert.txt
-```
-
-**Intel Mac:** If `python3.12` is missing and Homebrew reports “no bottle available,” install the **macOS 64-bit universal2 installer** from the [official Python 3.12.10 release](https://www.python.org/downloads/release/python-31210/). Then use the following commands to select that interpreter explicitly:
-
-```bash
-/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 -m venv .venv-distilbert && \
-source .venv-distilbert/bin/activate && \
-python -m pip install -r requirements-distilbert.txt
-```
-
-**On the UNB NLP VM**, open a terminal in the project directory and activate the course environment:
+Use the VM's existing Python environment in the same terminal.
 
 ```bash
 source ~/nlpfall2026venv/bin/activate
@@ -63,13 +60,17 @@ python -m unittest discover -s tests -v
 
 ## 4. Train DistilBERT
 
-**If you want to reproduce the neural experiment and get the six-model comparison, this is the only training command you need:**
+Run this block in the VM’s Bash terminal. It trains on the full split for two epochs and writes each run to a timestamped folder.
 
 ```bash
-python run_distilbert.py --output results_distilbert_my_run
+output="results_distilbert_vm_$(date +%Y%m%d_%H%M%S)"
+(
+  TIMEFORMAT='Elapsed time: %3lR'
+  time python run_distilbert.py --device cpu --output "$output"
+)
 ```
 
-Use a **new output directory** for each run. On the lab VM, for example, you can use `--output results_distilbert_unb`.
+After Python exits, Bash prints the elapsed wall-clock time in minutes and seconds. It includes data verification, any checkpoint download, training, validation, test evaluation and saving the outputs. A successful run prints the selected epoch and test scores immediately before the timing line.
 
 The first run downloads the pinned English `distilbert-base-uncased` checkpoint and tokenizer. The weights download is approximately **268 MB**. If the VM has restricted internet access, see `DISTILBERT.md` for the offline setup.
 
@@ -77,7 +78,11 @@ Once the download reaches `100%`, training begins. A message about newly initial
 
 ## 5. Read your results
 
-Start with **`results_distilbert_my_run/comparison.csv`**. It combines your newly measured DistilBERT results with the five archived traditional results.
+In the same terminal, open the comparison for the run you just completed. It combines your measured DistilBERT results with the five archived traditional results.
+
+```bash
+cat "$output/comparison.csv"
+```
 
 | Output inside your run directory               | What it contains                                                                          |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------- |
@@ -90,7 +95,7 @@ Start with **`results_distilbert_my_run/comparison.csv`**. It combines your newl
 
 ### Reference scores
 
-These are the **measured** scores from the original traditional runs and the completed Intel Mac DistilBERT run. Macro-F1 is the primary comparison metric because it gives both recommendation classes equal weight.
+These are the **measured** scores from the original traditional runs and a two-epoch CPU run on the UNB NLP VM. Macro-F1 is the primary comparison metric because it gives both recommendation classes equal weight.
 
 | Classifier                      | Validation macro-F1 | Test macro-F1 | Test accuracy |
 | ------------------------------- | ------------------: | ------------: | ------------: |
@@ -99,17 +104,20 @@ These are the **measured** scores from the original traditional runs and the com
 | Naive Bayes, unigrams           |              0.7613 |        0.7332 |        89.77% |
 | Naive Bayes, unigrams + bigrams |              0.8002 |        0.7639 |        89.61% |
 | NB-SVM                          |              0.7545 |        0.7189 |        90.65% |
-| DistilBERT                      |          **0.8166** |    **0.8121** |    **91.84%** |
+| DistilBERT                      |          **0.8110** |    **0.8130** |    **92.64%** |
 
-The review IDs and split sizes should match exactly. Neural scores can vary across devices and PyTorch versions even with the same seed. DistilBERT was added after the traditional test results had been inspected. Its checkpoint was selected using validation data only.
+The timed lab run completed in **52 min 38.212 s**. The review IDs and split sizes should match exactly. Neural scores can vary across devices and PyTorch versions even with the same seed. DistilBERT was added after the traditional test results had been inspected. Its checkpoint was selected using validation data only.
 
 ## Optional: reproduce the five traditional classifiers
 
 To independently reproduce **all six** classifiers, also run the following from the same project directory:
 
 ```bash
-python run.py --data australian_user_reviews.json --output results_classic_my_run
-python verify_results.py results results_classic_my_run
+classic_output="results_classic_vm_$(date +%Y%m%d_%H%M%S)"
+(
+  TIMEFORMAT='Elapsed time: %3lR'
+  time python run.py --data australian_user_reviews.json --output "$classic_output"
+) && python verify_results.py results "$classic_output"
 ```
 
-The second command compares your traditional run against the archived reference, including the split assignments, selected settings, metrics, and individual test predictions. It prints `PASS` when they match.
+The timer covers the traditional training and evaluation run. After it succeeds, `verify_results.py` compares your traditional run against the archived reference, including the split assignments, selected settings, metrics, and individual test predictions. It prints `PASS` when they match.
